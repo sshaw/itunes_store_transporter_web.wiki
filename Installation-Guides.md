@@ -1,5 +1,7 @@
 ## Fedora
 
+As the root user:
+
 ```
 yum install ruby.x86_64
 yum install ruby-devel.x86_64
