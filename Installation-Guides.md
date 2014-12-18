@@ -13,3 +13,5 @@ Then, from the itunes_store_transporter_web root directory:
 ```
 ruby setup.rb
 ```
+
+Now follow the prompts.
