@@ -1,4 +1,6 @@
-## Fedora
+## GNU/Linux
+
+### Fedora
 
 As the root user:
 
