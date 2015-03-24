@@ -4,16 +4,16 @@
 
 Extract the it (`X.X.X` represents the version you're upgrading to):
 ```
-unzip itunes_store_transporter_web-X.X.X # Or: tar xf itunes_store_transporter_web-X.X.X.tar.gz
-```  
+unzip itunes_store_transporter_web-X.X.X 
+```
 
-If you downloaded the `tar` archive you would run: 
+Or, if you downloaded the `tar` archive: 
 
 ```
 tar xf itunes_store_transporter_web-X.X.X.tar.gz
 ```
  
-Now, change to the upgrade version's home directory:
+Now change to the upgrade version's home directory:
 
 ```
 cd itunes_store_transporter_web-X.X.X
