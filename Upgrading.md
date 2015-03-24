@@ -21,7 +21,7 @@ cd itunes_store_transporter_web-X.X.X
 
 Then run: 
 ```
-ruby upgrade.rb CURRENT_INSTALLATION_PATH`
+ruby upgrade.rb CURRENT_INSTALLATION_PATH
 ```
 Where `CURRENT_INSTALLATION_PATH` is the location of your current Transporter GUI installation. For example, if your current installation is at: `/Users/sshaw/Applications/itunes_store_transporter-0.0.1`
 
