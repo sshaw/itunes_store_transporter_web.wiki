@@ -1,3 +1,5 @@
+To use the Transporter GUI you must first install [the iTMSTrasporter](https://itunespartner.apple.com/en/movies/faq/Transporter_Getting%20Set%20Up)
+
 ## GNU/Linux
 
 ### System Dependencies
@@ -17,6 +19,7 @@ yum install sqlite-devel.x86_64 # or whatever DB you use
 #### Ubuntu
 
 ```
+apt install openjdk-8-jre # required by iTMSTransporter
 apt install ruby2.3
 apt install ruby2.3-dev
 apt install build-essential
