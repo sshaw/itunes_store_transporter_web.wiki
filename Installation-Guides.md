@@ -1,8 +1,10 @@
 ## GNU/Linux
 
-### Fedora
+### System Dependencies
 
-As the root user:
+Should be installed as the root user. See OS specific list below.
+
+#### Fedora
 
 ```
 yum install ruby.x86_64
@@ -12,7 +14,23 @@ yum install make.x86_64
 yum install sqlite-devel.x86_64 # or whatever DB you use
 ```
 
-Then, from the itunes_store_transporter_web root directory: 
+#### Ubuntu
+
+```
+apt install ruby2.3
+apt install ruby2.3-dev
+apt install build-essential
+apt install zlib1g-dev
+apt install liblzma-dev
+apt install libffi-dev
+apt install libxml2-dev
+apt install libxslt1-dev
+apt install libsqlite3-dev
+```
+
+### Transporter GUI
+
+After install your [system's dependencies](#system-dependencies), from the itunes_store_transporter_web root directory run: 
 ```
 ruby setup.rb
 ```
