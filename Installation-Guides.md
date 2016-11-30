@@ -1,4 +1,4 @@
-To use the Transporter GUI you must first install [the iTMSTrasporter](https://itunespartner.apple.com/en/movies/faq/Transporter_Getting%20Set%20Up)
+To use the Transporter GUI you must first [install The Transporter](https://itunespartner.apple.com/en/movies/faq/Transporter_Getting%20Set%20Up)
 
 ## GNU/Linux
 
