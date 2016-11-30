@@ -1,10 +1,14 @@
 To use the Transporter GUI you must first [install The Transporter](https://itunespartner.apple.com/en/movies/faq/Transporter_Getting%20Set%20Up)
 
+## Windows
+
+It'll work, just no instructions yet. 
+
 ## GNU/Linux
 
 ### System Dependencies
 
-Should be installed as the root user. See OS specific list below.
+Should be installed as the root user. See distribution specific list below.
 
 #### Fedora
 
