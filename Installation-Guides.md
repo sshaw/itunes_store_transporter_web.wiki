@@ -25,7 +25,7 @@ apt install liblzma-dev
 apt install libffi-dev
 apt install libxml2-dev
 apt install libxslt1-dev
-apt install libsqlite3-dev
+apt install libsqlite3-dev # or whatever DB you use
 ```
 
 ### Transporter GUI
