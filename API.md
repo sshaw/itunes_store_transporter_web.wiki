@@ -93,6 +93,7 @@ A priority of `next` will put the job at the front of the queue (well, assuming 
 job with `next` priority in front of it).
 
 ### Endpoints
+
 #### Providers
 
 Create a job to retrieve the metadata for a previously uploaded package.
@@ -176,6 +177,119 @@ curl -i -H 'content-type: application/json' -XPOST 'http://localhost:3000/api/sc
   "account_id": 12
 }
 '
+```
+
+#### Search
+
+Job search.
+
+* Endpoint: `/api/jobs/search`
+* Method: `GET`
+
+##### Request
+
+All parameters are optional.
+
+* `page`: Page number to retrieve
+* `per_page`: Number of jobs displayed per page
+* `account_id`: The Transporter GUI ID of the account the job is associated with
+* `priority`: Job priority, see [Job Priority](#priority)
+* `target`: This varies based on the job's type. For an upload job this is the package name, for a status job this is the vendor id, etc...
+* `state`: Job's state, one of: `queued`, `running`, `success`, `failure`
+* `type`: Job type, one of: `lookup`, `providers`, `schema`, `status`, `upload`, `verify`
+* `updated_at_from`: Date the package was last updated or, if `updated_at_to` is given, the start of a date range, given in `YYYY-MM-DD` format.
+* `updated_at_to`: End date of the date range started by `updated_at_from`,  given in `YYYY-MM-DD` format.
+
+Results can be ordered, the order must be given in `COLUMN:DIR` format, where `DIR` is either `asc` or `desc` (ascending or descending)
+and `COLUMN` must be one of:
+
+* `account`
+* `priority`
+* `target`
+* `type`
+* `state`
+* `created_at`
+* `updated_at`
+
+##### Response
+
+```
+{
+  "page": {
+    "number": 1,
+    "size": 2,
+    "count": 14
+  },
+  "jobs": [
+
+  ]
+}
+```
+
+`jobs` contains an array of [job objects](#job).
+
+##### Sample
+
+```
+curl -i  -XGET 'http://localhost:3000/api/jobs/search?type=upload&updated_at_from=2016-01-01&updated_at_to=2016-01-14'
+```
+
+And the results:
+
+```
+{
+  "page": {
+    "number": 1,
+    "size": 10,
+    "count": 1
+  },
+  "jobs": [
+    {
+      "id": 47,
+      "state": "success",
+      "options": {
+        "package": "/Users/sshaw/Desktop/123123123X.itmsp",
+        "batch": false,
+        "rate": "",
+        "transport": "Aspera",
+        "delete": false,
+        "success": "",
+        "failure": "",
+        "username": "sshaw",
+        "password": "s3kreeeeT!",
+        "shortname": ""
+      },
+      "result": "Package Summary:\n\n    1 package was uploaded successfully:\n    \t/Users/sshaw/Desktop/WITH_MD.itmsp\n",
+      "exceptions": null,
+      "created_at": "2016-01-12T05:29:55.878Z",
+      "updated_at": "2016-01-12T05:34:54.372Z",
+      "priority": "normal",
+      "account_id": 1,
+      "disable_notification": false,
+      "type": "upload"
+    },
+    {
+      "id": 20,
+      "state": "failure",
+      "options": {
+        "package": "foo.itmsp",
+        "username": "sshaw",
+        "password": "s3kreeeeT!",
+        "shortname": "",
+        "delete": null,
+        "batch": null
+      },
+      "result": null,
+      "exceptions": "option invalid: package; dir 'foo.itmsp' does not exist",
+      "created_at": "2016-01-13T18:53:40.446Z",
+      "updated_at": "2016-01-13T05:34:47.825Z",
+      "priority": "normal",
+      "account_id": 1,
+      "disable_notification": false,
+      "type": "upload"
+    }
+  ]
+}
 ```
 
 #### Status
