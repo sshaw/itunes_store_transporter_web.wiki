@@ -94,6 +94,23 @@ job with `next` priority in front of it).
 
 ### Endpoints
 
+#### Job
+
+Retrieve a job by its ID.
+
+* Endpoint: `/api/jobs/ID`
+* Method: `GET`
+
+`ID` must be replaced with a job id from the Transporter GUI.
+
+##### Response
+
+See [Response Objects](#response-objects).
+
+##### Sample
+
+	curl -H 'content-type: application/json' 'http://localhost:3000/api/jobs/132'
+
 #### Providers
 
 Create a job to retrieve the metadata for a previously uploaded package.
@@ -114,14 +131,11 @@ See [Response Objects](#response-objects).
 
 ##### Sample
 
-```
-curl -i -H 'content-type: application/json' -XPOST 'http://localhost:3000/api/lookup' -d '{
-  "package_id": "vendor_id",
-  "package_id_value": "X123999",
-  "account_id": 12
-}
-'
-```
+	curl -H 'content-type: application/json' -XPOST 'http://localhost:3000/api/lookup' -d '{
+	  "package_id": "vendor_id",
+	  "package_id_value": "X123999",
+	  "account_id": 12
+	}'
 
 #### Providers
 
@@ -141,12 +155,9 @@ See [Response Objects](#response-objects).
 
 ##### Sample
 
-```
-curl -i -H 'content-type: application/json' -XPOST 'http://localhost:3000/api/providers' -d '{
-  "account_id": 12
-}
-'
-```
+	curl -H 'content-type: application/json' -XPOST 'http://localhost:3000/api/providers' -d '{
+	  "account_id": 12
+	}'
 
 #### Schema
 
@@ -169,15 +180,12 @@ See [Response Objects](#response-objects).
 
 #### Sample
 
-```
-curl -i -H 'content-type: application/json' -XPOST 'http://localhost:3000/api/schema' -d '{
-  "version_name": "film",
-  "version_number": "5.9",
-  "type": "strict",
-  "account_id": 12
-}
-'
-```
+	curl -H 'content-type: application/json' -XPOST 'http://localhost:3000/api/schema' -d '{
+	  "version_name": "film",
+	  "version_number": "5.9",
+	  "type": "strict",
+	  "account_id": 12
+	}'
 
 #### Search
 
@@ -200,7 +208,7 @@ All parameters are optional.
 * `updated_at_from`: Date the package was last updated or, if `updated_at_to` is given, the start of a date range, given in `YYYY-MM-DD` format.
 * `updated_at_to`: End date of the date range started by `updated_at_from`,  given in `YYYY-MM-DD` format.
 
-Results can be ordered, the order must be given in `COLUMN:DIR` format, where `DIR` is either `asc` or `desc` (ascending or descending)
+Results can be ordered, the order must be given in `order=COLUMN:DIR` format, where `DIR` is either `asc` or `desc` (ascending or descending)
 and `COLUMN` must be one of:
 
 * `account`
@@ -213,84 +221,80 @@ and `COLUMN` must be one of:
 
 ##### Response
 
-```
-{
-  "page": {
-    "number": 1,
-    "size": 2,
-    "count": 14
-  },
-  "jobs": [
 
-  ]
-}
-```
+	{
+	  "page": {
+		"number": 1,
+		"size": 2,
+		"count": 14
+	  },
+	  "jobs": [
+
+	  ]
+	}
 
 `jobs` contains an array of [job objects](#job).
 
 ##### Sample
 
-```
-curl -i  -XGET 'http://localhost:3000/api/jobs/search?type=upload&updated_at_from=2016-01-01&updated_at_to=2016-01-14'
-```
+    curl  -XGET 'http://localhost:3000/api/jobs/search?type=upload&updated_at_from=2016-01-01&updated_at_to=2016-01-14'
 
 And the results:
 
-```
-{
-  "page": {
-    "number": 1,
-    "size": 10,
-    "count": 1
-  },
-  "jobs": [
-    {
-      "id": 47,
-      "state": "success",
-      "options": {
-        "package": "/Users/sshaw/Desktop/123123123X.itmsp",
-        "batch": false,
-        "rate": "",
-        "transport": "Aspera",
-        "delete": false,
-        "success": "",
-        "failure": "",
-        "username": "sshaw",
-        "password": "s3kreeeeT!",
-        "shortname": ""
-      },
-      "result": "Package Summary:\n\n    1 package was uploaded successfully:\n    \t/Users/sshaw/Desktop/WITH_MD.itmsp\n",
-      "exceptions": null,
-      "created_at": "2016-01-12T05:29:55.878Z",
-      "updated_at": "2016-01-12T05:34:54.372Z",
-      "priority": "normal",
-      "account_id": 1,
-      "disable_notification": false,
-      "type": "upload"
-    },
-    {
-      "id": 20,
-      "state": "failure",
-      "options": {
-        "package": "foo.itmsp",
-        "username": "sshaw",
-        "password": "s3kreeeeT!",
-        "shortname": "",
-        "delete": null,
-        "batch": null
-      },
-      "result": null,
-      "exceptions": "option invalid: package; dir 'foo.itmsp' does not exist",
-      "created_at": "2016-01-13T18:53:40.446Z",
-      "updated_at": "2016-01-13T05:34:47.825Z",
-      "priority": "normal",
-      "account_id": 1,
-      "disable_notification": false,
-      "type": "upload"
-    }
-  ]
-}
-```
+	{
+	  "page": {
+		"number": 1,
+		"size": 10,
+		"count": 1
+	  },
+	  "jobs": [
+		{
+		  "id": 47,
+		  "state": "success",
+		  "options": {
+			"package": "/Users/sshaw/Desktop/123123123X.itmsp",
+			"batch": false,
+			"rate": "",
+			"transport": "Aspera",
+			"delete": false,
+			"success": "",
+			"failure": "",
+			"username": "sshaw",
+			"password": "s3kreeeeT!",
+			"shortname": ""
+		  },
+		  "result": "Package Summary:\n\n    1 package was uploaded successfully:\n    \t/Users/sshaw/Desktop/WITH_MD.itmsp\n",
+		  "exceptions": null,
+		  "created_at": "2016-01-12T05:29:55.878Z",
+		  "updated_at": "2016-01-12T05:34:54.372Z",
+		  "priority": "normal",
+		  "account_id": 1,
+		  "disable_notification": false,
+		  "type": "upload"
+		},
+		{
+		  "id": 20,
+		  "state": "failure",
+		  "options": {
+			"package": "foo.itmsp",
+			"username": "sshaw",
+			"password": "s3kreeeeT!",
+			"shortname": "",
+			"delete": null,
+			"batch": null
+		  },
+		  "result": null,
+		  "exceptions": "option invalid: package; dir 'foo.itmsp' does not exist",
+		  "created_at": "2016-01-13T18:53:40.446Z",
+		  "updated_at": "2016-01-13T05:34:47.825Z",
+		  "priority": "normal",
+		  "account_id": 1,
+		  "disable_notification": false,
+		  "type": "upload"
+		}
+	  ]
+	}
+
 
 #### Status
 
@@ -311,13 +315,10 @@ See [Response Objects](#response-objects).
 
 ##### Sample
 
-```
-curl -i -H 'content-type: application/json' -XPOST 'http://localhost:3000/api/status' -d '{
-  "vendor_id": "X123999",
-  "account_id": 12
-}
-'
-```
+	curl -H 'content-type: application/json' -XPOST 'http://localhost:3000/api/status' -d '{
+	  "vendor_id": "X123999",
+	  "account_id": 12
+	}'
 
 #### Upload
 
@@ -347,14 +348,11 @@ See [Response Objects](#response-objects).
 
 ##### Sample
 
-```
-curl -i -H 'content-type: application/json' -XPOST 'http://localhost:3000/api/upload' -d '{
-  "package": "/path/to/package.itmsp",
-  "account_id": 12,
-  "transport": "Aspera"
-}
-'
-```
+	curl -H 'content-type: application/json' -XPOST 'http://localhost:3000/api/upload' -d '{
+	  "package": "/path/to/package.itmsp",
+	  "account_id": 12,
+	  "transport": "Aspera"
+	}'
 
 #### Verify
 
@@ -377,10 +375,7 @@ See [Response Objects](#response-objects).
 
 #### Sample
 
-```
-curl -i -H 'content-type: application/json' -XPOST 'http://localhost:3000/api/verify' -d '{
-  "package": "/path/to/package.itmsp",
-  "account_id": 12
-}
-'
-```
+	curl -H 'content-type: application/json' -XPOST 'http://localhost:3000/api/verify' -d '{
+	  "package": "/path/to/package.itmsp",
+	  "account_id": 12
+	}'
