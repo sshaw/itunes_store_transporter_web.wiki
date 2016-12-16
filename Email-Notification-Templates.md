@@ -10,8 +10,8 @@ Variable | Type      | Description
 `job_id` | `String` | Job id
 `job_target` | `String` | Job target, varies based on the job type
 `job_package_path` | `String` | Absolute path to the package, if the job contains one
-`job_type` | `String` | The type of job
-`job_state` | `String` | Job state
+`job_type` | `String` | The type of job, one of `lookup`, `providers`, `schema`, `status`, `upload`, `verify`, `version`
+`job_state` | `String` | Job state, one of `queued`, `running`, `success`, `failure`
 `job_created` | `Time` | Time the job was created
 `job_completed` | `Time` | Time the job finished
 `account_username` | `String` | Username of the package's iTunes Connect account
