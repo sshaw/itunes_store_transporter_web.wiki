@@ -2,7 +2,7 @@
 
 *Jobs hooks are currently only supported for upload jobs.*
 
-Job hooks allow one to specify a command to be executed when the job completes. Information about the job is made available via the following environment variables:
+Job hooks allow one to specify a command to be executed when a job completes. Information about the job is made available via the following environment variables:
 
 Variable | Description
 ---------|------------------------
