@@ -3,3 +3,4 @@
 * [[API]]
 * [[Email Notification Templates]]
 * [[Job Hooks]]
+* [[Help]]
