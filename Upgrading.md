@@ -1,8 +1,6 @@
-## From Prereleases and `v0.0.1` 
-
 [Download](https://github.com/sshaw/itunes_store_transporter_web/releases) the version you wish to upgrade to.
 
-Extract the it (`X.X.X` represents the version you're upgrading to):
+Extract it (`X.X.X` represents the version you're upgrading to):
 ```
 unzip itunes_store_transporter_web-X.X.X 
 ```
