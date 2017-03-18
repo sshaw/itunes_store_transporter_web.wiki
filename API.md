@@ -1,5 +1,3 @@
-**[The API](https://github.com/sshaw/itunes_store_transporter_web/tree/api) is currently under active development and has not been officially released**
-
 All responses have a content type of `application/json`.
 
 ### Response Objects
