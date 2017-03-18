@@ -1,5 +1,3 @@
-**[Notifications](https://github.com/sshaw/itunes_store_transporter_web/tree/notifications) are currently under active development and have not been officially released**
-
 *Notifications are currently only supported for upload jobs.*
 
 Notifications allow one to configure emails that will be sent when an upload job completes. The subject and message fields of these notifications can contain [ERB](https://en.wikipedia.org/wiki/ERuby).
