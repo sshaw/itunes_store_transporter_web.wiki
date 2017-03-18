@@ -1,5 +1,3 @@
-**[Job hooks](https://github.com/sshaw/itunes_store_transporter_web/tree/command) are currently under active development and have not been officially released**
-
 *Jobs hooks are currently only supported for upload jobs.*
 
 Job hooks allow one to specify a command to be executed when a job completes. Information about the job is made available via the following environment variables:
