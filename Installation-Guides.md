@@ -39,7 +39,7 @@ apt install libsqlite3-dev # or whatever DB you use
 
 After install your [system's dependencies](#system-dependencies), from the itunes_store_transporter_web root directory run: 
 ```
-ruby setup.rb
+ruby install.rb
 ```
 
 Now follow the prompts.
