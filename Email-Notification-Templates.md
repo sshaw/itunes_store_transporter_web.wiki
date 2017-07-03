@@ -3,6 +3,18 @@
 Notifications allow one to configure emails that will be sent when an upload job completes. The subject and message fields of these notifications can contain [ERB](https://en.wikipedia.org/wiki/ERuby).
 See the below table for the supported variables.
 
+The **are not** Ruby instance variables, so you do not need to prefix them with the `@`. 
+
+I.e., do this:
+```erb
+Job number: <%= job_id %>  
+```
+
+Not this:
+```erb
+Job number: <%= @job_id %>  
+```
+
 Variable | Type      | Description
 ---------|-----------|----------------
 `job_id` | `String` | Job id
