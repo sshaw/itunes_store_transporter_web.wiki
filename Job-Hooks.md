@@ -13,3 +13,7 @@ Variable | Description
 `ITMS_JOB_COMPLETED` | Time the job finished, given in `YYYY-MM-DD HH:MM:SS ±ZONE` format (24 hour clock)
 `ITMS_ACCOUNT_USERNAME` | Username of the package's iTunes Connect account
 `ITMS_ACCOUNT_SHORTNAME` | Shortname of the package's iTunes Connect account (can be empty)
+`ITMS_ACCOUNT_ITC_PROVIDER` | iTunes Connect provider name (can be empty)
+
+Job hooks with a non-zero exit code are considered an error.
+
