@@ -1,1 +1,1 @@
-Made By [ScreenStaring](http://screenstaring.com)
+Made by [ScreenStaring](http://screenstaring.com)
