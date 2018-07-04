@@ -1,14 +1,28 @@
-To use the Transporter GUI you must first [install The Transporter](https://itunespartner.apple.com/en/movies/faq/Transporter_Getting%20Set%20Up)
+To use the Transporter GUI you must: 
 
-## Windows
+1. [Install The Transporter](https://itunespartner.apple.com/en/movies/faq/Transporter_Getting%20Set%20Up) (`iTMSTransporter`)
+1. [Install your system's dependencies](#system-dependencies)
+1. [Install The GUI](#itunes-store-transporter-gui)
 
-It'll work, just no instructions yet. 
+## System Dependencies 
 
-## GNU/Linux
+### Windows
 
-### System Dependencies
+Install Ruby with DevKit. If you're using MySQL you must use Ruby < 2.4. 
 
-Should be installed as the root user. See distribution specific list below.
+* Ruby 2.3 With DevKit
+  * [x86 (32 Bit)](https://dl.bintray.com/oneclick/rubyinstaller/DevKit-mingw64-32-4.7.2-20130224-1151-sfx.exe)
+  * [x64 (64 Bit)](https://dl.bintray.com/oneclick/rubyinstaller/DevKit-mingw64-64-4.7.2-20130224-1432-sfx.exe)
+
+* Ruby 2.4 With DevKit
+  * [x86 (32 Bit)](https://github.com/oneclick/rubyinstaller2/releases/download/rubyinstaller-2.4.4-2/rubyinstaller-devkit-2.4.4-2-x86.exe)
+  * [x64 (64 Bit)](https://github.com/oneclick/rubyinstaller2/releases/download/rubyinstaller-2.4.4-2/rubyinstaller-devkit-2.4.4-2-x64.exe)
+   
+All Ruby downloads can be found [here](https://rubyinstaller.org/downloads/)
+
+### GNU/Linux
+
+All dependencies should be installed as the root user. See distribution specific list below.
 
 #### Fedora
 
@@ -34,8 +48,7 @@ apt install libxml2-dev
 apt install libxslt1-dev
 apt install libsqlite3-dev # or whatever DB you use
 ```
-
-### Transporter GUI
+## iTunes Store Transporter GUI
 
 After install your [system's dependencies](#system-dependencies), from the itunes_store_transporter_web root directory run: 
 ```
@@ -43,3 +56,6 @@ ruby install.rb
 ```
 
 Now follow the prompts.
+
+Information on starting/stopping the web server and workers, and configuring The GUI can be found [here](https://github.com/sshaw/itunes_store_transporter_web#installation).  
+
