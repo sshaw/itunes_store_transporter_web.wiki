@@ -50,7 +50,7 @@ apt install libsqlite3-dev # or whatever DB you use
 ```
 ## iTunes Store Transporter GUI
 
-After install your [system's dependencies](#system-dependencies), from the itunes_store_transporter_web root directory run: 
+After installing your [system's dependencies](#system-dependencies), from the itunes_store_transporter_web root directory run: 
 ```
 ruby install.rb
 ```
