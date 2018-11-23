@@ -57,5 +57,8 @@ ruby install.rb
 
 Now follow the prompts.
 
+For installation options see `ruby install.rb --help`.
+
+
 Information on starting/stopping the web server and workers, and configuring The GUI can be found [here](https://github.com/sshaw/itunes_store_transporter_web#installation).  
 
