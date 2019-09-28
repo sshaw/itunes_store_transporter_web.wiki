@@ -1,6 +1,4 @@
-To use the Transporter GUI you must [install The Transporter](https://itunespartner.apple.com/en/movies/faq/Transporter_Getting%20Set%20Up) (`iTMSTransporter`)
-
-Once installed you can [run one of our Docker images](https://cloud.docker.com/u/screenstaring/repository/docker/screenstaring/itunes-store-transporter-gui) or [install it for your system](#system-install).
+To use the Transporter GUI you must [install The Transporter](https://itunespartner.apple.com/en/movies/faq/Transporter_Getting%20Set%20Up) (`iTMSTransporter`). Once installed you can [run one of our Docker images](https://cloud.docker.com/u/screenstaring/repository/docker/screenstaring/itunes-store-transporter-gui) or [install it for your system](#system-install).
 
 ## Docker Image
 
