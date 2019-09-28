@@ -2,14 +2,19 @@ To use the Transporter GUI you must [install The Transporter](https://itunespart
 
 Once installed you can [run one of our Docker images](https://cloud.docker.com/u/screenstaring/repository/docker/screenstaring/itunes-store-transporter-gui) or [install it for your system](#system-install).
 
+## Docker Image
+
+1. [Install Docker](https://www.docker.com/products/docker-desktop)
+1. [Run our Docker image](https://cloud.docker.com/u/screenstaring/repository/docker/screenstaring/itunes-store-transporter-gui#usage)
+
 ## System Install
 
 1. [Install your system's dependencies](#system-dependencies)
 1. [Install The GUI](#itunes-store-transporter-gui)
 
-## System Dependencies 
+### System Dependencies 
 
-### Windows
+#### Windows
 
 Install Ruby with DevKit. If you're using MySQL you must use Ruby < 2.4. 
 
@@ -23,11 +28,11 @@ Install Ruby with DevKit. If you're using MySQL you must use Ruby < 2.4.
    
 All Ruby downloads can be found [here](https://rubyinstaller.org/downloads/)
 
-### GNU/Linux
+#### GNU/Linux
 
 All dependencies should be installed as the root user. See distribution specific list below.
 
-#### Fedora
+##### Fedora
 
 ```
 yum install ruby.x86_64
@@ -37,7 +42,7 @@ yum install make.x86_64
 yum install sqlite-devel.x86_64 # or whatever DB you use
 ```
 
-#### Ubuntu
+##### Ubuntu
 
 ```
 apt install openjdk-8-jre # required by iTMSTransporter
